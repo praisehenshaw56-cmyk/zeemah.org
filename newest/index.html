@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZEEMAH — Classy Looks, Vibrant Vibes</title>
+  <meta name="description" content="Aunty Toyosi Ventures — Classy streetwear, curated collections, quick shop & cart." />
+  <script src="https://js.paystack.co/v1/inline.js" defer></script>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="https://i.postimg.cc/vBtpf5Qd/Screenshot-2025-10-14-000936.png">
+<link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+</head>
+<body id="body">
+    
+  <a class="sr-only skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden> Z </div>
+        <div>
+          <h1 style="margin:0">ZEEMAH</h1>
+          <div style="font-size:.78rem;color:var(--muted);">Classy · Vibrant · You</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">☰</button>
+        <ul id="primary-nav" role="menubar" aria-hidden="true">
+          <li role="none"><a role="menuitem" href="#main">Home</a></li>
+          <li role="none"><a role="menuitem" href="#collections">Collections</a></li>
+          <li role="none"><a role="menuitem" href="#about">About</a></li>
+          <li role="none"><a role="menuitem" href="#contact">Contact</a></li>
+          <li role="none"><a role="menuitem" href="#Login">Login</a></li>
+        </ul>
+      </nav>
+
+      <div class="controls">
+        <form class="search" role="search" onsubmit="return false" aria-hidden="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M21 21l-4.35-4.35" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="11" cy="11" r="5" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search products" aria-label="Search products" />
+        </form>
+
+        <button class="btn cart-toggle" id="openCart" aria-controls="cartDrawer" aria-expanded="false">Cart <span class="cart-count" id="cartCount">0</span></button>
+        <button class="cta-button" id="shopNow">Shop Now</button>
+        <button id="themeToggle" class="btn secondary" title="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-card">
+        <h2 id="hero-title">Feel The Vibes With ZEEMAH</h2>
+        <p>Classy looks. Vibrant vibes. Streetwear + essentials curated for everyday confidence.</p>
+        <div style="display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap">
+          <button class="cta-button" id="jumpCollections">Shop Collections</button>
+          <button class="btn secondary" id="openQuickView">Peek Hoodie</button>
+        </div>
+        <ul style="display:flex;gap:1rem;margin-top:1.2rem;padding:0;list-style:none;flex-wrap:wrap">
+          <li style="font-size:.9rem"><strong>Free delivery</strong> on orders ₦300,000+</li>
+          <li style="font-size:.9rem;color:var(--muted)">Easy returns • Secure checkout</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <img src="https://media.istockphoto.com/id/660490044/photo/the-perfect-dress-for-me.webp?a=1&b=1&s=612x612&w=0&k=20&c=G0pcN7ChphUtQuPR5kN6NvU6N5H5FrI-NPWd7jFBAI0=" alt="FLAIRE clothing showcase" loading="lazy">
+      </div>
+    </section>
+<section id="bod">
+ <section class="section container" id="collections" aria-labelledby="collections-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+        <h3 id="collections-title">Featured Products</h3>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <label for="sortSelect" style="font-size:.9rem;color:var(--muted)">Sort</label>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="popular">Most popular</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- Login / User Info -->
+    <span id="Login"></span>
+    <div class="login-container" >
+      <h2 id="h2">Customer Information</h2>
+      <p style="text-align:center;margin:-8px 0 8px;color:var(--muted)">Add required information for payment recognition</p>
+      <form id="loginForm">
+        <label for="UserName">User Name:</label>
+        <input type="text" id="UserName" placeholder="USER NAME" required />
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Email" required />
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Password" required />
+        <label for="retype-password">Confirm Password:</label>
+        <input type="password" id="retype-password" placeholder="Re-type Password" required />
+        <button type="submit" id="butt">Save Info</button>
+      </form>
+      <p id="loginStatus" style="text-align:center;margin-top:8px"></p>
+    </div>
+
+    <ul id="historyList" style="max-width:900px;margin:1rem auto"></ul>
+
+    <section class="section container" id="about">
+      <h3>About</h3>
+      <p style="color:var(--muted);max-width:100%;padding:1rem 0">
+        <strong>Who We Are:</strong> <strong>ZEEMAH</strong> is a leading marketing and production company...
+      </p>
+    </section>
+
+    <section class="section container" id="contact" aria-labelledby="contact-title">
+      <h3 id="contact-title">Contact Us</h3>
+      <form id="contactForm" style="display:grid;gap:.5rem;max-width:520px">
+        <input type="text" id="name" placeholder="Your name" required />
+        <input type="email" class="email" placeholder="Email address" required />
+        <textarea id="message" placeholder="How can we help?" rows="4"></textarea>
+        <div style="display:flex;gap:.5rem">
+          <button type="submit" class="btn">Send message</button>
+          <button type="button" class="btn secondary" id="emailBtn">Email us</button>
+        </div>
+        <div id="contactMsg" style="font-weight:700;"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+      <h4 style="margin:0">Your Cart</h4>
+      <button id="closeCart" class="btn secondary">Close</button>
+    </div>
+    <div class="cart-items" id="cartItems" role="list"></div>
+    <div style="margin-top:.75rem">
+      <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:.5rem"><span>Total</span><span id="cartTotal">₦0</span></div>
+      <button id="checkout" class="cta-button" style="width:100%">Checkout</button>
+    </div>
+  </aside>
+<div class="whatsapp-btn" onclick='window.open("https://wa.me/2347010976074","_blank")' aria-label="WhatsApp" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </div>
+  <!-- Modal: Quick view -->
+  <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <div>
+        <img id="modalImg" src="" alt="Product image" />
+      </div>
+      <div>
+        <h4 id="modalTitle" class="title">Product</h4>
+        <p id="modalDesc" class="muted">Description</p>
+        <div style="display:flex;gap:.5rem;align-items:center;margin-top:1rem">
+          <div style="font-size:1.2rem;font-weight:800" id="modalPrice">₦0</div>
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:.5rem">
+          <button id="modalAdd" class="btn">Add to cart</button>
+          <button id="modalClose" class="btn secondary">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<section id="bod">
+  <!-- Newsletter -->
+  <section class="section container" id="newsletter">
+    <h3>Stay in the loop</h3>
+    <p style="color:var(--muted)">Get updates on new drops and exclusive offers.</p>
+    <form id="newsletterForm" style="display:flex;gap:.5rem;max-width:400px;margin-top:1rem">
+      <input type="email" id="newsletterEmail" placeholder="Your email" required style="flex:1;padding:.6rem;border:1px solid #ddd;border-radius:8px">
+      <button type="submit" class="cta-button">Subscribe</button>
+    </form>
+    <div id="newsletterMsg" style="color:var(--muted);margin-top:.5rem"></div>
+  </section>
+<section id="bod" class="pri">
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <section id="bod">
+        <section id="bod"><strong>ZEEMAH</strong>
+        <div style="color:var(--muted)">Made with ❤️ — Lagos, Nigeria</div>
+      </div><section id="bod">
+      <div style="display:flex;gap:.6rem;align-items:center">
+        <a href="https://instagram.com/flaire" target="_blank" rel="noopener" aria-label="Instagram"><img src="https://img.icons8.com/ios-glyphs/30/000000/instagram-new.png" alt="Instagram" width="28" height="28"></a>
+        <a href="https://x.com/flaire" target="_blank" rel="noopener" aria-label="X"><img src="https://img.icons8.com/ios-glyphs/30/000000/twitter.png" alt="X" width="28" height="28"></a>
+        <a href="mailto:eyemivictor@gmail.com" aria-label="Email"><img src="https://img.icons8.com/ios-glyphs/30/000000/new-post.png" alt="Email" width="28" height="28"></a>
+      </div>
+    </div>
+    <section id="bod">
+  </footer>
+<!-- Scroll to top button -->
+  <button id="scrollTopBtn" aria-label="Scroll to top" title="Scroll to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+<script src="script.js"></script>
+</body>
+</html>
